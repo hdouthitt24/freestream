@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>FreeStream — Your screen. Your stories.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FreeStream home">
+      <img src="logo.png" alt="" class="brand-logo">
+      <span>FREE<span class="brand-accent">STREAM</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-filter="all">Home</button>
+      <button class="nav-link" data-filter="movie">Movies</button>
+      <button class="nav-link" data-filter="show">TV Shows</button>
+      <button class="nav-link" data-filter="free">Free</button>
+      <button class="nav-link" data-filter="premium">Premium</button>
+    </nav>
+    <div class="header-actions">
+      <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search titles" aria-label="Search titles"></label>
+      <button class="account-btn" id="accountBtn">Sign in</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR SCREEN. YOUR STORIES.</p>
+        <h1>Stories worth<br><em>staying in for.</em></h1>
+        <p class="hero-description">Discover original movies and series, all in one place. Your next favorite story starts here.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="exploreBtn">Explore FreeStream <span>→</span></button>
+          <span class="hero-note">A home for independent stories</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="art-card card-back">FS<span>+</span></div>
+        <div class="art-card card-front"><div class="play-mark">▶</div><small>NOW STREAMING</small><strong>YOUR NEXT<br>FAVORITE</strong></div>
+        <div class="art-stamp">FS<br><b>ORIGINALS</b></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="library">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE FREESTREAM LIBRARY</p><h2 id="sectionTitle">Featured for you</h2></div>
+        <span class="result-count" id="resultCount">6 TITLES</span>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip selected" data-filter="all">All</button>
+        <button class="chip" data-filter="movie">Movies</button>
+        <button class="chip" data-filter="show">TV Shows</button>
+        <button class="chip" data-filter="free">Free to watch</button>
+        <button class="chip" data-filter="premium">Premium</button>
+      </div>
+      <div class="title-grid" id="titleGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>No titles match that search. Try another title.</div>
+    </section>
+
+    <section class="join-banner">
+      <div><p class="eyebrow">MAKE YOURSELF AT HOME</p><h2>Your watchlist is waiting.</h2><p>Create an account to keep your favorites together.</p></div>
+      <button class="primary-btn" id="joinBtn">Create free account <span>→</span></button>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#">FREE<span>STREAM</span></a><span>© <span id="year"></span> FreeStream. A place for stories.</span><span class="footer-note">Demo website · Sample titles only</span></footer>
+
+  <dialog id="accountDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <p class="eyebrow">WELCOME TO FREESTREAM</p><h2 id="dialogTitle">Sign in</h2>
+    <p class="dialog-sub">Account sign-in is a preview in this starter site.</p>
+    <form id="accountForm">
+      <label>Email address<input type="email" placeholder="you@example.com" required></label>
+      <label>Password<input type="password" placeholder="At least 8 characters" minlength="8" required></label>
+      <button class="primary-btn full" type="submit" id="dialogSubmit">Sign in <span>→</span></button>
+    </form>
+    <p class="switch-mode" id="switchMode">New to FreeStream? <button type="button">Create an account</button></p>
+    <p class="fine-print">This preview does not create or store real accounts. Authentication will be connected in the next setup step.</p>
+  </dialog>
+
+  <dialog id="titleDialog" class="title-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="detail-art" id="detailArt"></div>
+    <div class="detail-copy"><p class="eyebrow" id="detailType">FREESTREAM</p><h2 id="detailName"></h2><p id="detailDescription"></p><div class="detail-meta" id="detailMeta"></div><button class="primary-btn" id="watchBtn">▶ &nbsp; Watch preview</button><p class="fine-print" id="watchNote">Sample catalog card — add your own licensed or original video when video hosting is connected.</p></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
